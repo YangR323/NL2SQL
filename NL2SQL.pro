@@ -1,20 +1,27 @@
-QT += widgets
-
+QT += widgets \
+               core\
+               gui\
+               sql\
+               network
 CONFIG += c++17
 
 # You can make your code fail to compile if it uses deprecated APIs.
 # In order to do so, uncomment the following line.
 #DEFINES += QT_DISABLE_DEPRECATED_BEFORE=0x060000    # disables all the APIs deprecated before Qt 6.0.0
 
-SOURCES += \
-    main.cpp \
-    mainwindow.cpp
+INCLUDEPATH += $$PWD/src \
+               $$PWD/src/ui \
+               $$PWD/src/core \
+               $$PWD/src/ai \
+               $$PWD/src/dao
 
-HEADERS += \
-    mainwindow.h
+SOURCES += main.cpp \
+           src/ui/mainwindow.cpp
 
-FORMS += \
-    mainwindow.ui
+HEADERS += src/ui/mainwindow.h
+
+FORMS += src/ui/mainwindow.ui
+
 
 # Default rules for deployment.
 qnx: target.path = /tmp/$${TARGET}/bin
