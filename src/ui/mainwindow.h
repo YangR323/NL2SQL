@@ -1,7 +1,13 @@
 #ifndef MAINWINDOW_H
 #define MAINWINDOW_H
 
+#include "aiservice.h"
+
 #include <QMainWindow>
+
+#include "queryworker.h"
+#include "sqlguard.h"
+#include <QThread>
 
 QT_BEGIN_NAMESPACE
 namespace Ui { class MainWindow; }
@@ -26,5 +32,10 @@ private:
 
     void initUi();
     void initDatabase();
+
+    AIService *m_aiService;
+
+    QThread *m_workerThread;
+    QueryWorker *m_worker;
 };
 #endif // MAINWINDOW_H

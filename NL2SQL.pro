@@ -16,9 +16,15 @@ INCLUDEPATH += $$PWD/src \
                $$PWD/src/dao
 
 SOURCES += main.cpp \
+           src/ai/aiservice.cpp \
+           src/core/queryworker.cpp \
+           src/core/sqlguard.cpp \
            src/ui/mainwindow.cpp
 
-HEADERS += src/ui/mainwindow.h
+HEADERS += src/ui/mainwindow.h \
+    src/ai/aiservice.h \
+    src/core/queryworker.h \
+    src/core/sqlguard.h
 
 FORMS += src/ui/mainwindow.ui
 
